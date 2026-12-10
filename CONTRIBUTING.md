@@ -216,7 +216,7 @@ bun run build:tauri:linux      # Linux (x64)
 Releases are automated via GitHub Actions when a version tag is pushed:
 
 1. Ensure version numbers match in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`
-2. Push a version tag: `git tag vX.Y.Z && git push origin vX.Y.Z`
+2. Push a version tag. Replace `X.Y.Z` in both places with the release version from step 1; the release workflow rejects any tag that is not `v` plus a numeric version. For example, for 0.7.1: `git tag v0.7.1 && git push origin v0.7.1`
 3. CI will build, sign, and publish a draft release
 4. Verify the release assets include `.sig` files and `latest.json`
 5. Publish the draft release
